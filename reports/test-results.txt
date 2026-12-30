@@ -1,0 +1,25 @@
+
+ RUN  v2.1.8 /home/claude/filesure-company-search
+
+ ✓ tests/search/dataset.search.test.ts (42 tests) 2753ms
+   ✓ exact current names > finds every company by its exact name, within the top five 2264ms
+   ✓ former names > finds every company that has a former name, by that former name 317ms
+ ✓ tests/search/ranking.test.ts (9 tests) 6ms
+ ✓ tests/data/loadCompanies.test.ts (11 tests) 5ms
+ ✓ tests/search/query.test.ts (13 tests) 5ms
+ ✓ tests/search/weights.test.ts (7 tests) 2ms
+ ✓ tests/search/tokenMatch.test.ts (11 tests) 4ms
+ ✓ tests/search/editDistance.test.ts (11 tests) 3ms
+ ✓ tests/search/cin.test.ts (7 tests) 3ms
+ ✓ tests/search/abbreviations.test.ts (5 tests) 4ms
+ ✓ tests/search/normalise.test.ts (7 tests) 3ms
+ ✓ tests/ui/format.test.ts (4 tests) 49ms
+ ✓ tests/ui/app.test.tsx (14 tests) 1246ms
+   ✓ filters > offers to clear filters when they hide every match, and clearing restores the results 331ms
+ ✓ tests/ui/app.error.test.tsx (1 test) 91ms
+
+ Test Files  13 passed (13)
+      Tests  142 passed (142)
+   Start at  15:30:23
+   Duration  8.32s (transform 434ms, setup 0ms, collect 949ms, tests 4.18s, environment 684ms, prepare 845ms)
+

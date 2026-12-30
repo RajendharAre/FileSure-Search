@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 antialiased;
+}
+
+/* Keyboard users always see where focus is. */
+:focus-visible {
+  outline: none;
+}

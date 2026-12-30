@@ -1,0 +1,53 @@
+=== Search evaluation (real dataset, real search() function) ===
+Companies indexed: 600
+Positive queries:  6090   (skipped, not buildable: {})
+Negative queries:  33   (excluded as real names: 0)
+Config: partialMinCoverage=0.6, minCorpusForCommonWords=50
+
+--- Positive queries: the correct company should be found ---
+type                              n     recall@5   MRR     no results
+exact_current_name                  600     100.0%   0.833   0
+lowercase                           600     100.0%   0.833   0
+abbreviated_suffix                  600     100.0%   0.833   0
+suffix_dropped                      600      99.8%   0.788   0
+typo_substitution                   600     100.0%   0.833   0
+typo_deletion                       600     100.0%   0.833   0
+transposition                       600     100.0%   0.833   0
+full_cin                            600     100.0%   1.000   0
+partial_cin_8                       600     100.0%   1.000   0
+partial_name_plus_unknown_word      600      98.3%   0.616   0
+former_name                          90     100.0%   0.646   0
+
+Overall recall@5 across all positive queries: 6079 of 6090 (99.8%)
+
+--- Negative queries: nothing should be returned ---
+type                 n    false positives
+invented_company       8    0
+nonsense               6    0
+generic_only           6    0
+cross_partial          5    1
+      "Kaveriya Solar Foods" -> 3 result(s), first: Kaveriya Foods Private Limited
+malformed              8    0
+
+--- Partial-match threshold sweep (chosen value marked *) ---
+partialMinCoverage   partial recall@5   partial MRR   false positives on negatives
+0.5                             98.3%   0.616        1 of 33
+0.6                             98.3%   0.616        1 of 33  *
+0.66                            98.3%   0.616        1 of 33
+0.7                              0.0%   0.000        0 of 33
+0.8                              0.0%   0.000        0 of 33
+
+--- Failed positive cases (first 8 per type) ---
+suffix_dropped: 1 miss(es)
+   "Manthan Logistics" -> U10105KL2018PLC137675 (rank 6)
+partial_name_plus_unknown_word: 10 miss(es)
+   "Kaveriya Trading Zorbex" -> U63583TN2003PTC100274 (rank 6)
+   "Yashodeep Agro Zorbex" -> U43645GJ2005PLC112878 (rank 6)
+   "Harbourly Electricals Zorbex" -> U35672MH2006PTC114659 (rank 7)
+   "Harbourly Electricals Zorbex" -> U53661WB1995PLC121783 (rank 6)
+   "Devgiri Chemicals Zorbex" -> U97758MH2006PTC122331 (rank 6)
+   "Yashodeep Agro Zorbex" -> U58233WB1995PTC123153 (rank 7)
+   "Kaveriya Chemicals Zorbex" -> U70639DL1991PTC135620 (rank 6)
+   "Quillon Steels Zorbex" -> U96628UP2019PTC137401 (rank 6)
+
+Wrote reports/evaluation.json

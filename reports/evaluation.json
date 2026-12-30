@@ -1,0 +1,258 @@
+{
+  "generatedFrom": "data/companies.csv",
+  "companies": 600,
+  "config": {
+    "maxRawInputLength": 500,
+    "maxQueryLength": 100,
+    "maxQueryWords": 12,
+    "minQueryChars": 2,
+    "minPrefixLength": 3,
+    "commonWordShare": 0.2,
+    "minCorpusForCommonWords": 50,
+    "commonWordWeight": 0.3,
+    "rareWordWeight": 1,
+    "partialMinCoverage": 0.6,
+    "partialMinMatchedWords": 2,
+    "cinPrefixMinLength": 6,
+    "matchScores": {
+      "exact": 1,
+      "prefix": 0.9,
+      "fuzzyOneEdit": 0.7,
+      "fuzzyTwoEdits": 0.5
+    }
+  },
+  "positive": [
+    {
+      "type": "exact_current_name",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 0.8329999999999994,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "lowercase",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 0.8329999999999994,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "abbreviated_suffix",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 0.8329999999999994,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "suffix_dropped",
+      "n": 600,
+      "recallAt5": 0.9983333333333333,
+      "mrr": 0.7880555555555548,
+      "noResults": 0,
+      "missCount": 1
+    },
+    {
+      "type": "typo_substitution",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 0.8329999999999994,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "typo_deletion",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 0.8329999999999994,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "transposition",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 0.8329999999999994,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "full_cin",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 1,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "partial_cin_8",
+      "n": 600,
+      "recallAt5": 1,
+      "mrr": 1,
+      "noResults": 0,
+      "missCount": 0
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "n": 600,
+      "recallAt5": 0.9833333333333333,
+      "mrr": 0.6157142857142848,
+      "noResults": 0,
+      "missCount": 10
+    },
+    {
+      "type": "former_name",
+      "n": 90,
+      "recallAt5": 1,
+      "mrr": 0.6462962962962965,
+      "noResults": 0,
+      "missCount": 0
+    }
+  ],
+  "negative": [
+    {
+      "type": "invented_company",
+      "n": 8,
+      "falsePositives": 0,
+      "examples": []
+    },
+    {
+      "type": "nonsense",
+      "n": 6,
+      "falsePositives": 0,
+      "examples": []
+    },
+    {
+      "type": "generic_only",
+      "n": 6,
+      "falsePositives": 0,
+      "examples": []
+    },
+    {
+      "type": "cross_partial",
+      "n": 5,
+      "falsePositives": 1,
+      "examples": [
+        "\"Kaveriya Solar Foods\" -> 3 result(s), first: Kaveriya Foods Private Limited"
+      ]
+    },
+    {
+      "type": "malformed",
+      "n": 8,
+      "falsePositives": 0,
+      "examples": []
+    }
+  ],
+  "partialThresholdSweep": [
+    {
+      "partialMinCoverage": 0.5,
+      "partialRecallAt5": 0.9833333333333333,
+      "partialMrr": 0.6157142857142848,
+      "negativeFalsePositives": 1,
+      "negativeN": 33,
+      "isDefault": false
+    },
+    {
+      "partialMinCoverage": 0.6,
+      "partialRecallAt5": 0.9833333333333333,
+      "partialMrr": 0.6157142857142848,
+      "negativeFalsePositives": 1,
+      "negativeN": 33,
+      "isDefault": true
+    },
+    {
+      "partialMinCoverage": 0.66,
+      "partialRecallAt5": 0.9833333333333333,
+      "partialMrr": 0.6157142857142848,
+      "negativeFalsePositives": 1,
+      "negativeN": 33,
+      "isDefault": false
+    },
+    {
+      "partialMinCoverage": 0.7,
+      "partialRecallAt5": 0,
+      "partialMrr": 0,
+      "negativeFalsePositives": 0,
+      "negativeN": 33,
+      "isDefault": false
+    },
+    {
+      "partialMinCoverage": 0.8,
+      "partialRecallAt5": 0,
+      "partialMrr": 0,
+      "negativeFalsePositives": 0,
+      "negativeN": 33,
+      "isDefault": false
+    }
+  ],
+  "positiveMisses": [
+    {
+      "type": "suffix_dropped",
+      "query": "Manthan Logistics",
+      "targetCin": "U10105KL2018PLC137675",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Kaveriya Trading Zorbex",
+      "targetCin": "U63583TN2003PTC100274",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Yashodeep Agro Zorbex",
+      "targetCin": "U43645GJ2005PLC112878",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Harbourly Electricals Zorbex",
+      "targetCin": "U35672MH2006PTC114659",
+      "ranks": "rank 7"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Harbourly Electricals Zorbex",
+      "targetCin": "U53661WB1995PLC121783",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Devgiri Chemicals Zorbex",
+      "targetCin": "U97758MH2006PTC122331",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Yashodeep Agro Zorbex",
+      "targetCin": "U58233WB1995PTC123153",
+      "ranks": "rank 7"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Kaveriya Chemicals Zorbex",
+      "targetCin": "U70639DL1991PTC135620",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Quillon Steels Zorbex",
+      "targetCin": "U96628UP2019PTC137401",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Manthan Logistics Zorbex",
+      "targetCin": "U10105KL2018PLC137675",
+      "ranks": "rank 6"
+    },
+    {
+      "type": "partial_name_plus_unknown_word",
+      "query": "Manthan Logistics Zorbex",
+      "targetCin": "U42931RJ2008PTC175761",
+      "ranks": "rank 7"
+    }
+  ]
+}

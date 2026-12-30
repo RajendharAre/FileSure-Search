@@ -1,0 +1,14 @@
+
+> filesure-company-search@0.1.0 build
+> tsc -b && vite build
+
+vite v5.4.11 building for production...
+transforming...
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                      0.41 kB │ gzip:  0.28 kB
+dist/assets/index-BtaAZQOk.css      15.74 kB │ gzip:  3.65 kB
+dist/assets/companies-C5dMMl2F.js   82.19 kB │ gzip: 23.09 kB
+dist/assets/index-mtlxlG09.js      168.47 kB │ gzip: 54.26 kB
+✓ built in 1.68s
